@@ -8,3 +8,13 @@ for (const { name, quantity } of products) {
   console.log(name);
   console.log(quantity);
 }
+
+function calculateTotalPrice(allProducts, productName) {
+  for (const product of allProducts) {
+    if (product.name === productName) {
+      return product.price * product.quantity;
+    }
+  }
+}
+
+console.log(calculateTotalPrice(products, "Apple"));

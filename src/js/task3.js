@@ -5,8 +5,17 @@ const employees = {
   Maksym: 13,
 };
 
-const { Anna, Vladyslav, Filip, Maksym } = employees;
-console.log(Anna);
-console.log(Vladyslav);
-console.log(Filip);
-console.log(Maksym);
+function findBestEmployee(employees) {
+  let bestEmployee;
+  let maxTasks = 0;
+
+  for (const [name, tasks] of Object.entries(employees)) {
+    if (tasks > maxTasks) {
+      maxTasks = tasks;
+      bestEmployee = name;
+    }
+  }
+  return bestEmployee;
+}
+
+console.log(findBestEmployee(employees));

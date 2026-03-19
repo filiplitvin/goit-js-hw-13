@@ -3,6 +3,13 @@ const user = {
   premium: true,
 };
 
+function countProps(obj) {
+  return Object.keys(obj).length;
+}
+
 const { hobby, premium } = user;
-console.log(hobby);
-console.log(premium);
+
+const keys = Object.keys(user);
+for (const key of keys) {
+  console.log(`${key} ${user[key]}`);
+}

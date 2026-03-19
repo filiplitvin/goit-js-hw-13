@@ -4,7 +4,16 @@ const products = [
   { name: "Orange", price: 40, quantity: 2 },
 ];
 
-for (const { name, quantity } of products) {
-  console.log(name);
-  console.log(quantity);
+function getAllPropValues(arr, prop) {
+  const result = [];
+
+  for (const { name, price, quantity } of arr) {
+    const obj = { name, price, quantity };
+    if (prop in obj) {
+      result.push(obj[prop]);
+    }
+  }
+
+  return result;
 }
+// це завдання я скопіював з минулого де використав ЩІ і переробив через деструктуризацію. Чи треба було його повністю переробити?

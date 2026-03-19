@@ -17,12 +17,15 @@ const account = {
     return resultTransact;
   },
   deposit(amount) {
-    this.createTransaction(Transaction.DEPOSIT);
+    this.createTransaction(Transaction.DEPOSIT, 200);
     this.balance + amount;
   },
 
   withdraw(amount) {
-    this.createTransaction(Transaction.WITHDRAW);
+    this.createTransaction(Transaction.WITHDRAW, 200);
+    if (amount > this.balance) {
+      return "недостатньо коштів";
+    }
     this.balance - amount;
   },
 
@@ -31,15 +34,16 @@ const account = {
   },
 
   getTransactionDetails(id) {
-    // повертає транзакції по id
-    return this.createTransaction(this.id);
+    return this.transactions.find((transaction) => transaction.id === id);
   },
 
   getTransactionTotal(type) {
-    // повертає сумму транзекції
-    return this.createTransaction(this.id);
+    let total = 0;
+    for (const transaction of this.transactions) {
+      if (transaction.type === type) {
+        total += transaction.amount;
+      }
+    }
+    return total;
   },
 };
-
-// const transact1 = account.createTransaction(Transaction.DEPOSIT, 200);
-// console.log(transact1);
